@@ -28,9 +28,3 @@ class Solver:  # pragma: no cover
     def copy(self) -> Self:
         raise NotImplementedError
 
-    @staticmethod
-    def build_player_var_name(player: 'Player', postfix: Optional[str] = None):
-        parts = ['Player', player.full_name, *player.positions]
-        if postfix:
-            parts.append(postfix)
-        return '_'.join(parts).replace(' ', '_').replace('.', '_')

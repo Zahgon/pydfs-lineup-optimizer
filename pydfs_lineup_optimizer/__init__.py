@@ -24,5 +24,3 @@ __all__ = [
 ]
 
 
-def get_optimizer(site: str, sport: str, **kwargs) -> LineupOptimizer:
-    return LineupOptimizer(SitesRegistry.get_settings(site, sport), **kwargs)

@@ -74,40 +74,12 @@ class Player:
     def __eq__(self, other):
         return (self.id, self.positions) == (other.id, other.positions)
 
-    @property
-    def full_name(self) -> str:
-        return '{} {}'.format(self.first_name, self.last_name)
 
-    @property
-    def efficiency(self) -> float:
-        return round(self.fppg / self.salary, 6)
 
-    @property
-    def is_game_started(self) -> bool:
-        if self.game_info:
-            if self.game_info.game_started:
-                return True
-            starts_at = self.game_info.starts_at
-            time_now = datetime.now().replace(tzinfo=timezone(get_timezone()))
-            if starts_at and time_now > starts_at:
-                return True
-        return False
 
-    @property
-    def positions(self) -> Tuple[str, ...]:
-        return self._positions
 
-    @positions.setter
-    def positions(self, value: Sequence[str]):
-        self._positions = tuple(sorted(value))
 
-    @property
-    def original_positions(self) -> Tuple[str, ...]:
-        return self._original_positions or self.positions
 
-    @original_positions.setter
-    def original_positions(self, value: Optional[Sequence[str]]):
-        self._original_positions = tuple(sorted(value)) if value else None
 
 
 class LineupPlayer:

@@ -27,12 +27,4 @@ class OptimizationContext:
         self.players_used_fppg = {}  # type: Dict[Player, float]
         self.exposure_strategy = exposure_strategy
 
-    def add_lineup(self, lineup: Lineup) -> None:
-        self.lineups.append(lineup)
-        self.remaining_lineups -= 1
-        self.players_used_fppg = {}
 
-    def get_lineups(self, with_excluded: bool = True) -> Iterable:
-        if with_excluded and self.exclude_lineups:
-            return list(chain(self.exclude_lineups, self.lineups))
-        return self.lineups
