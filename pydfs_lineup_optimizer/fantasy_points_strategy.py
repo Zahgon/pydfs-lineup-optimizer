@@ -6,7 +6,7 @@ from pydfs_lineup_optimizer.lineup import Lineup
 
 class BaseFantasyPointsStrategy:
     def get_player_fantasy_points(self, player: Player) -> float:
-        raise NotImplementedError
+        pass
 
     def set_previous_lineup(self, lineup: Lineup):
         pass

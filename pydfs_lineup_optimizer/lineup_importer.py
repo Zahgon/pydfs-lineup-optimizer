@@ -9,7 +9,7 @@ class CSVImporter:
         self.filename = filename
 
     def import_players(self) -> List[Player]:  # pragma: no cover
-        raise NotImplementedError
+        pass
 
     def import_lineups(self, players: List[Player]) -> List[Lineup]:  # pragma: no cover
         pass

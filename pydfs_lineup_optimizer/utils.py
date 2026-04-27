@@ -50,3 +50,27 @@ def get_remaining_positions(
 
 
 
+
+
+def get_player_priority(player: 'Player') -> float:
+    pass
+
+
+def get_players_grouped_by_teams(
+        players: Iterable['Player'],
+        for_teams: Optional[List[str]] = None,
+        for_positions: Optional[List[str]] = None,
+) -> DefaultDict[str, List['Player']]:
+    pass
+
+
+def list_intersection(first_list: Iterable[Any], second_list: Iterable[Any]) -> bool:
+    pass
+
+
+def ratio(search_string: str, possible_match: str) -> float:
+    pass
+
+
+def show_deprecation_warning(text: str):
+    pass

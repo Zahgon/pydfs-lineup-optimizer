@@ -64,9 +64,11 @@ class UniqueLineupRule(OptimizerRule):
 
 
 class TotalPlayersRule(OptimizerRule):
+    pass
 
 
 class LineupBudgetRule(OptimizerRule):
+    pass
 
 
 class LockedPlayersRule(OptimizerRule):
@@ -83,21 +85,27 @@ class LockedPlayersRule(OptimizerRule):
 
 
 class PositionsRule(OptimizerRule):
+    pass
 
 
 class TeamMatesRule(OptimizerRule):
+    pass
 
 
 class MaxFromOneTeamRule(OptimizerRule):
+    pass
 
 
 class MinSalaryCapRule(OptimizerRule):
+    pass
 
 
 class ProjectedOwnershipRule(OptimizerRule):
+    pass
 
 
 class UniquePlayerRule(OptimizerRule):
+    pass
 
 
 
@@ -150,12 +158,15 @@ class RestrictPositionsForOpposingTeam(OptimizerRule):
 
 
 class RestrictPositionsForSameTeamRule(OptimizerRule):
+    pass
 
 
 class ForcePositionsForOpposingTeamRule(OptimizerRule):
+    pass
 
 
 class RosterSpacingRule(OptimizerRule):
+    pass
 
 
 class FanduelBaseballRosterRule(OptimizerRule):
@@ -165,15 +176,19 @@ class FanduelBaseballRosterRule(OptimizerRule):
 
 
 class TotalTeamsRule(OptimizerRule):
+    pass
 
 
 class FanduelSingleGameMaxQBRule(OptimizerRule):
+    pass
 
 
 class MinStartersRule(OptimizerRule):
+    pass
 
 
 class MinGamesRule(OptimizerRule):
+    pass
 
 
 class DraftKingsBaseballRosterRule(OptimizerRule):
@@ -183,6 +198,7 @@ class DraftKingsBaseballRosterRule(OptimizerRule):
 
 
 class DraftKingsTiersRule(OptimizerRule):
+    pass
 
 
 
@@ -201,3 +217,190 @@ class TeamsExposureRule(OptimizerRule):
             variables_by_team[player.team].append(variable)
         self.variables_by_team = variables_by_team
 
+
+
+class DraftKingsBaseballRosterRule(OptimizerRule):
+    HITTERS = ('1B', '2B', '3B', 'SS', 'C', 'OF')
+    MAXIMUM_HITTERS_FROM_ONE_TEAM = 5
+    def apply(self, solver):
+        pass
+
+
+class DraftKingsTiersRule(OptimizerRule):
+    @staticmethod
+    def sort_player(player):
+        pass
+    def apply(self, solver):
+        pass
+
+
+class FanduelBaseballRosterRule(OptimizerRule):
+    HITTERS = ('1B', '2B', '3B', 'SS', 'C', 'OF')
+    MAXIMUM_HITTERS_FROM_ONE_TEAM = 4
+    def apply(self, solver):
+        pass
+
+
+class FanduelSingleGameMaxQBRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class ForcePositionsForOpposingTeamRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class GenericStacksRule(OptimizerRule):
+    def __init__(self, optimizer, players_dict, context):
+        pass
+    def apply(self, solver):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+    @staticmethod
+    def _build_group_name(group: 'BaseGroup'):
+        pass
+    def _create_constraints(self, solver: Solver,):
+        pass
+    def post_optimize(self, solved_variables):
+        pass
+
+
+class LateSwapRule(OptimizerRule):
+    def __init__(self, optimizer, players_dict, context):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+
+
+class LineupBudgetRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class LockedPlayersRule(OptimizerRule):
+    def __init__(self, optimizer, players_dict, context):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+    def post_optimize(self, solved_variables: List[str]):
+        pass
+
+
+class MaxFromOneTeamRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class MinExposureRule(OptimizerRule):
+    def __init__(self, optimizer, players_dict, context):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+    def _create_constraints(self, solver: Solver) -> None:
+        pass
+
+
+class MinGamesRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class MinSalaryCapRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class MinStartersRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class Objective(OptimizerRule):
+    def __init__(self, optimizer, players_dict, context):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+
+
+class OptimizerRule:
+    def __init__(self, optimizer: 'LineupOptimizer', players_dict: Dict[Player, Any], context: OptimizationContext):
+        pass
+    @property
+    def player_pool(self):
+        pass
+    def apply(self, solver: Solver):
+        pass
+    def apply_for_iteration(self, solver: Solver, result: Optional[Lineup]):
+        pass
+    def post_optimize(self, solved_variables: List[str]):
+        pass
+
+
+class PositionsRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class ProjectedOwnershipRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class RestrictPositionsForOpposingTeam(OptimizerRule):
+    MULTIPLIER = 1000
+    def apply(self, solver):
+        pass
+
+
+class RestrictPositionsForSameTeamRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class RosterSpacingRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class TeamMatesRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class TeamsExposureRule(OptimizerRule):
+    def __init__(self, optimizer: 'LineupOptimizer', players_dict: Dict[Player, Any], context: OptimizationContext):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+
+
+class TotalPlayersRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class TotalTeamsRule(OptimizerRule):
+    def apply(self, solver):
+        pass
+
+
+class UniqueLineupRule(OptimizerRule):
+    def __init__(self, optimizer, players_dict, context):
+        pass
+    @property
+    def max_repeating_players(self):
+        pass
+    def apply(self, solver: Solver):
+        pass
+    def apply_for_iteration(self, solver, result):
+        pass
+
+
+class UniquePlayerRule(OptimizerRule):
+    @staticmethod
+    def sort_players(player_tuple):
+        pass
+    def apply(self, solver):
+        pass

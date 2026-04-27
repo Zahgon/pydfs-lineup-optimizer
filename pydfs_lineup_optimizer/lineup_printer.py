@@ -7,7 +7,7 @@ if TYPE_CHECKING:
 
 class BaseLineupPrinter:
     def print_lineup(self, lineup: 'Lineup') -> str:
-        raise NotImplementedError
+        pass
 
 
 class LineupPrinter(BaseLineupPrinter):

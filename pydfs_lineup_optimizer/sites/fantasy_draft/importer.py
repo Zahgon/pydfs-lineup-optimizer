@@ -5,3 +5,5 @@ from pydfs_lineup_optimizer.player import Player
 
 
 class FantasyDraftCSVImporter(CSVImporter):  # pragma: nocover
+    def import_players(self):
+        pass
